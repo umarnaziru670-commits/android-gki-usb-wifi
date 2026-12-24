@@ -77,6 +77,7 @@ jobs:
           CONFIG_WLAN=y
           CONFIG_CFG80211=m
           CONFIG_MAC80211=m
+          CONFIG_MAC80211_HWSIM=m
           CONFIG_WLAN_VENDOR_MEDIATEK=y
           CONFIG_MT76_CORE=m
           CONFIG_MT76_USB=m
