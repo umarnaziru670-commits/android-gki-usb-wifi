@@ -1,4 +1,4 @@
-name: Build mt76 for UMS9230
+name: Build VHCI for UMS9230
 on: workflow_dispatch
 
 # Fixed, non-parametrized build hard-wired to the Teclast P30T / UMS9230
@@ -74,22 +74,12 @@ jobs:
         run: |
           export PATH=$GITHUB_WORKSPACE/clang/bin:$PATH
           cat >> arch/arm64/configs/gki_defconfig <<'CFG'
-          CONFIG_WLAN=y
-          CONFIG_CFG80211=m
-          CONFIG_MAC80211=m
-          CONFIG_MAC80211_HWSIM=m
-          CONFIG_WLAN_VENDOR_MEDIATEK=y
-          CONFIG_MT76_CORE=m
-          CONFIG_MT76_USB=m
-          CONFIG_MT76x02_LIB=m
-          CONFIG_MT76x02_USB=m
-          CONFIG_MT76x2_COMMON=m
-          CONFIG_MT76x2U=m
+          CONFIG_BT_HCIVHCI=m
           CFG
           make LLVM=1 ARCH=arm64 O=out gki_defconfig
           make LLVM=1 ARCH=arm64 O=out olddefconfig
           echo "--- result ---"
-          grep -E "CONFIG_(CFG80211=|MAC80211=|MT76|DEBUG_INFO_BTF|LTO_CLANG)" out/.config
+          grep -E "CONFIG_BT=|CONFIG_BT_HCIVHCI=|DEBUG_INFO_BTF|LTO_CLANG" out/.config
 
       - name: Add swap
         run: |
@@ -117,7 +107,7 @@ jobs:
         if: always()
         run: |
           mkdir -p ko
-          find ks/out \( -name "mac80211.ko" -o -name "mac80211_hwsim.ko" -o -name "mt76*.ko" -o -name "cfg80211.ko" \) \
+          find ks/out \( -name "hci_vhci.ko" -o -name "mac80211_hwsim.ko" -o -name "mt76*.ko" -o -name "cfg80211.ko" \) \
             -exec cp {} ko/ \; || true
           cp ks/out/Module.symvers ko/ 2>/dev/null || true
           ls -la ko/
