@@ -117,7 +117,7 @@ jobs:
         if: always()
         run: |
           mkdir -p ko
-          find ks/out \( -name "mac80211.ko" -o -name "mt76*.ko" -o -name "cfg80211.ko" \) \
+          find ks/out \( -name "mac80211.ko" -o -name "mac80211_hwsim.ko" -o -name "mt76*.ko" -o -name "cfg80211.ko" \) \
             -exec cp {} ko/ \; || true
           cp ks/out/Module.symvers ko/ 2>/dev/null || true
           ls -la ko/
